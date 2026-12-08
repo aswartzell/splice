@@ -111,14 +111,3 @@ cd web/tools && npm install && node obj_to_glb.mjs ../../Assets/Models/work.obj 
 
 `web/vendor/three.bundle.js` is three.js r187 with GLTFLoader, OrbitControls, PointerLockControls and the
 meshopt decoder, bundled and minified with esbuild (MIT License).
-
-## Not in this repository
-
-These were in the team's shared folder but are left out of the repo:
-
-- **The other model files:** `basic_sample.obj` (90 MB), the IFC and Revit files, and the materials Unity
-  generated when importing the models.
-- **Standard Assets** and **Horizon Based Ambient Occlusion**: third-party packages (Asset Store packages may not be
-  redistributed in a public repository).
-- **The Windows build** (`Splice.exe`) and Unity's generated `Library/`, `Temp/`, `obj/` and IDE project files.
-- **The exporter experiments** (Controlled_IFC_Xport, OBJ_ConversionUsingIfcConvert).

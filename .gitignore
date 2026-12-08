@@ -24,12 +24,16 @@ desktop.ini.meta
 .DS_Store
 Thumbs.db
 
-# Third-party packages and the large model, kept out of the repo (see README)
+# Third-party packages and import-generated materials, kept out of the repo (see README)
 /Assets/Standard Assets/
 /Assets/Standard Assets.meta
 /Assets/Horizon Based Ambient Occlusion/
 /Assets/Horizon Based Ambient Occlusion.meta
-/Assets/Models/
-/Assets/Models.meta
 /Assets/Materials/
 /Assets/Materials.meta
+# Unity regenerates these when it imports work.obj
+/Assets/Models/Materials/
+/Assets/Models/Materials.meta
+
+# Web tooling
+node_modules/

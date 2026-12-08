@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splice: building data viewer</title>
+  <meta name="description" content="Splice, from the AEC Hackathon 2016: search a building's element data and fly to each element in 3D. A web port of the original Unity viewer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="scene"></canvas>
+
+    <div id="toolbar" role="toolbar" aria-label="View">
+      <a class="brand" href="https://github.com/aswartzell/splice" title="About Splice (GitHub)">spl<span>i</span>ce</a>
+      <div class="seg" role="group" aria-label="Navigation mode">
+        <button id="mode-orbit" class="on" aria-pressed="true">Orbit</button>
+        <button id="mode-walk" aria-pressed="false">Walk</button>
+      </div>
+      <label class="check"><input type="checkbox" id="xray"> X-ray</label>
+      <button id="reset-view">Reset view</button>
+    </div>
+
+    <div id="walk-hint" hidden>
+      <p><strong>Click the model to look around.</strong> W A S D to move, Q / E down and up, Shift to go faster, Esc to stop.</p>
+    </div>
+
+    <section id="details" hidden aria-live="polite">
+      <header>
+        <h2 id="details-title">Element</h2>
+        <button class="icon" id="details-close" aria-label="Close details">×</button>
+      </header>
+      <p id="details-note" hidden></p>
+      <form id="details-form">
+        <dl id="details-list"></dl>
+        <div class="actions">
+          <button type="button" id="edit">Edit</button>
+          <button type="submit" id="save" hidden>Save</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+          <button type="button" id="goto">Go to</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="loading"><div class="bar"><span></span></div><p>Loading model…</p></div>
+  </div>
+
+  <aside id="panel">
+    <form id="search" role="search">
+      <label for="q" class="visually-hidden">Search</label>
+      <input id="q" type="search" placeholder="Search families, e.g. column, sink, elevator" autocomplete="off">
+      <select id="field" aria-label="Field to search">
+        <option value="FAMILY">Family</option>
+        <option value="TYPE">Type</option>
+        <option value="CATEGORY">Category</option>
+        <option value="LEVEL">Level</option>
+        <option value="ID">ID</option>
+        <option value="*">Any field</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <p id="count" aria-live="polite"></p>
+    <ul id="results"></ul>
+    <footer>
+      <span id="edits-status"></span>
+      <button id="export" title="Download the data with your edits, in the original SpliceTester.txt format">Export data</button>
+      <button id="reset-edits" title="Discard every edit saved in this browser">Reset edits</button>
+    </footer>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

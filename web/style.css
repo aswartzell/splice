@@ -1,0 +1,130 @@
+/* Splice web viewer. Colours follow the 2016 deck: cyan for the interface, magenta for the selection. */
+:root {
+  --cyan: #12a3dd;
+  --cyan-dark: #0a7fb0;
+  --magenta: #e3007d;
+  --panel: rgba(48, 58, 72, 0.94);
+  --panel-line: rgba(255, 255, 255, 0.12);
+  --card: #f6f7f8;
+  --text: #1f2328;
+  --muted: #667080;
+  --radius: 6px;
+  --panel-w: 340px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c9d6e3; }
+button, input, select { font: inherit; color: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- layout ---- */
+#viewport { position: fixed; inset: 0 var(--panel-w) 0 0; }
+#scene { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+#panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: var(--panel-w);
+  display: flex; flex-direction: column; gap: 10px; padding: 16px;
+  background: var(--panel); color: #fff;
+}
+
+/* ---- buttons ---- */
+button {
+  border: 0; border-radius: var(--radius); padding: 7px 12px; cursor: pointer;
+  background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+button:hover { background: #eef6fb; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+button.primary, #search button[type=submit], #save { background: var(--cyan); color: #fff; }
+button.primary:hover, #search button[type=submit]:hover, #save:hover { background: var(--cyan-dark); }
+button.icon { background: none; box-shadow: none; font-size: 22px; line-height: 1; padding: 2px 6px; color: var(--muted); }
+
+/* ---- toolbar ---- */
+#toolbar {
+  position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#toolbar > * { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+.brand {
+  background: #fff; border-radius: var(--radius); padding: 4px 12px; text-decoration: none;
+  font-size: 20px; letter-spacing: 0.02em; color: var(--cyan); font-weight: 500;
+}
+.brand span { color: var(--magenta); }
+.seg { display: inline-flex; border-radius: var(--radius); overflow: hidden; }
+.seg button { border-radius: 0; box-shadow: none; }
+.seg button.on { background: var(--cyan); color: #fff; }
+.check {
+  display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: var(--radius);
+  padding: 7px 12px; cursor: pointer; user-select: none;
+}
+
+#walk-hint {
+  position: absolute; left: 50%; top: 64px; transform: translateX(-50%); max-width: 90%;
+  background: rgba(20, 24, 30, 0.8); color: #fff; border-radius: var(--radius); padding: 8px 14px; font-size: 14px;
+}
+#walk-hint p { margin: 0; }
+
+/* ---- details card ---- */
+#details {
+  position: absolute; left: 12px; bottom: 12px; width: min(360px, calc(100% - 24px)); max-height: calc(100% - 90px);
+  overflow: auto; background: var(--card); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border-top: 4px solid var(--magenta);
+}
+#details header { display: flex; align-items: start; justify-content: space-between; padding: 12px 12px 0 16px; }
+#details h2 { margin: 0; font-size: 16px; font-weight: 600; }
+#details-note { margin: 6px 16px 0; font-size: 13px; color: var(--muted); }
+#details-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 16px; }
+#details-list dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-top: 3px; }
+#details-list dd { margin: 0; overflow-wrap: anywhere; min-height: 1.4em; }
+#details-list dd.edited::after { content: " edited"; font-size: 11px; color: var(--magenta); }
+#details-list input { width: 100%; padding: 3px 6px; border: 1px solid #c3c9d1; border-radius: 4px; background: #fff; }
+#details .actions {
+  position: sticky; bottom: 0; display: flex; gap: 8px; padding: 10px 16px 14px; background: var(--card);
+}
+#goto { margin-left: auto; }
+
+/* ---- search panel ---- */
+#search { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#search input {
+  grid-column: 1 / -1; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius); background: #fff;
+  color: var(--text);
+}
+#search select { padding: 6px 8px; border: 0; border-radius: var(--radius); background: #fff; color: var(--text); }
+#count { margin: 4px 2px 0; font-size: 13px; color: rgba(255, 255, 255, 0.75); min-height: 1.2em; }
+#results { flex: 1; list-style: none; margin: 0; padding: 0 2px 0 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+#results li button {
+  width: 100%; text-align: left; display: grid; gap: 1px; padding: 8px 10px; background: #fff;
+}
+#results li button[aria-current=true] { box-shadow: inset 4px 0 0 var(--magenta); background: #fdf0f7; }
+#results .t { font-weight: 500; }
+#results .d { font-size: 13px; color: var(--muted); }
+#results .d .nomodel { color: #a35a00; }
+#results li.more { font-size: 13px; color: rgba(255, 255, 255, 0.75); padding: 4px 2px; }
+#panel footer { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--panel-line); }
+#panel footer button { padding: 5px 10px; font-size: 13px; }
+#edits-status { flex: 1 1 100%; font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+
+/* ---- loading ---- */
+#loading {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center;
+  background: #dde5ee; color: var(--muted); transition: opacity 0.4s;
+}
+#loading.done { opacity: 0; pointer-events: none; }
+#loading .bar { width: 220px; height: 4px; background: #c4cfdb; border-radius: 2px; overflow: hidden; }
+#loading .bar span { display: block; height: 100%; width: 0; background: var(--cyan); transition: width 0.2s; }
+#loading p { margin: 0; font-size: 14px; }
+
+/* ---- phones: panel becomes a bottom sheet ---- */
+@media (max-width: 760px) {
+  :root { --panel-h: 42vh; }
+  #viewport { inset: 0 0 var(--panel-h) 0; }
+  #panel { top: auto; left: 0; width: auto; height: var(--panel-h); padding: 12px; gap: 8px; }
+  #mode-walk { display: none; }
+  .seg { display: none; }
+  #details { max-height: calc(100% - 64px); font-size: 14px; }
+  #details h2 { font-size: 15px; }
+  #details-list { gap: 2px 10px; margin: 8px 14px; }
+  #details .actions { padding: 8px 14px 10px; }
+  #toolbar { gap: 6px; }
+  .brand { font-size: 17px; }
+}

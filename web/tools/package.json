@@ -1,0 +1,12 @@
+{
+  "name": "splice-web-tools",
+  "private": true,
+  "type": "module",
+  "description": "Converts the Unity project's OBJ model into the GLB the web viewer loads",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0"
+  }
+}

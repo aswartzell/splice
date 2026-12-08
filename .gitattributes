@@ -1,0 +1,12 @@
+# Keep every file byte-for-byte as it came out of the 2016 project
+# (the C# sources use CRLF line endings and a UTF-8 BOM).
+* -text
+
+# Unity 5.5 serialized this project in binary mode
+*.unity   binary
+*.prefab  binary
+*.asset   binary
+*.mat     binary
+*.png     binary
+*.mp4     binary
+*.pdf     binary

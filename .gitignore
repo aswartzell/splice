@@ -1,0 +1,35 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+
+# IDE-generated project files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+.vs/
+.idea/
+
+# OS clutter
+desktop.ini
+desktop.ini.meta
+.DS_Store
+Thumbs.db
+
+# Third-party packages and the large model, kept out of the repo (see README)
+/Assets/Standard Assets/
+/Assets/Standard Assets.meta
+/Assets/Horizon Based Ambient Occlusion/
+/Assets/Horizon Based Ambient Occlusion.meta
+/Assets/Models/
+/Assets/Models.meta
+/Assets/Materials/
+/Assets/Materials.meta
